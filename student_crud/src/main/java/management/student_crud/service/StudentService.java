@@ -48,6 +48,28 @@ public class StudentService {
                 student.getEmail()
         );
     }
+
+    //Update by ID
+    public StudentDto updateStudent(Long id, StudentDto dto){
+
+        Student student = repository.findById(id).orElse(null);
+
+        if(student == null){
+            return null;
+        }
+
+        student.setName(dto.getName());
+        student.setEmail(dto.getEmail());
+
+        Student updatedStudent = repository.save(student);
+        return new StudentDto(
+                updatedStudent.getId(),
+                updatedStudent.getName(),
+                updatedStudent.getEmail()
+        );
+    }
+
+
     //Delete By Id
     public void deleteStudent(Long id){
         repository.deleteById(id);
